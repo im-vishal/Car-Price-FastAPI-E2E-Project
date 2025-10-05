@@ -25,4 +25,4 @@ class CarFeatures(BaseModel):
 @router.post('/predict')
 def predict_price(car: CarFeatures, user=Depends(get_current_user), _=Depends(get_api_key)) -> JSONResponse:
     prediction = predict_car_price(car.model_dump())
-    return JSONResponse(status_code=200, content={'predicted_price': f'prediction:,.2f'})
+    return JSONResponse(status_code=200, content={'predicted_price': f'{prediction:,.2f}'})
